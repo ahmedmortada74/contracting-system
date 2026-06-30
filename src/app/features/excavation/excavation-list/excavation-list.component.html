@@ -1,0 +1,51 @@
+<div class="page-header flex justify-between items-center mb-6">
+  <div>
+    <h2>Excavation Works</h2>
+    <p class="text-secondary">Track excavation volume and costs per site.</p>
+  </div>
+  <button class="btn-primary">
+    + Add Excavation Record
+  </button>
+</div>
+
+<div class="glass-panel p-6">
+  <div *ngIf="isLoading" class="flex justify-center p-8">
+    <div class="loader"></div>
+  </div>
+
+  <table *ngIf="!isLoading" class="custom-table w-full">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Site</th>
+        <th>Supplier</th>
+        <th>Meters</th>
+        <th>Cost/m</th>
+        <th>Price/m</th>
+        <th>Profit</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of transactions">
+        <td>{{ t.transactionDate }}</td>
+        <td class="font-medium text-accent">{{ t.site.siteName }}</td>
+        <td>{{ t.supplier?.supplierName || 'Company Owned' }}</td>
+        <td>{{ t.metersExcavated }} m³</td>
+        <td>{{ t.costPerMeter }} EGP</td>
+        <td>{{ t.priceToSitePerMeter }} EGP</td>
+        <td class="font-medium text-success">{{ t.profit | number:'1.2-2' }} EGP</td>
+        <td>
+          <div class="flex gap-2">
+            <button class="btn-icon" title="Edit">✏️</button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="transactions.length === 0">
+        <td colspan="8" class="text-center p-8 text-secondary">
+          No excavation records found.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

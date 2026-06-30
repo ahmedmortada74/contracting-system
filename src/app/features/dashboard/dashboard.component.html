@@ -1,0 +1,48 @@
+<div class="page-header mb-6">
+  <h2>Dashboard Overview</h2>
+  <p class="text-secondary">Summary of your contracting operations.</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card glass-panel">
+    <div class="stat-icon bg-blue">🏢</div>
+    <div class="stat-details">
+      <h3>Active Sites</h3>
+      <p class="stat-value">{{ activeSites }} <span class="text-secondary text-sm">/ {{ totalSites }} Total</span></p>
+    </div>
+  </div>
+
+  <div class="stat-card glass-panel">
+    <div class="stat-icon bg-purple">🤝</div>
+    <div class="stat-details">
+      <h3>Registered Suppliers</h3>
+      <p class="stat-value">{{ totalSuppliers }}</p>
+    </div>
+  </div>
+
+  <div class="stat-card glass-panel">
+    <div class="stat-icon bg-green">💰</div>
+    <div class="stat-details">
+      <h3>Financial Status</h3>
+      <p class="stat-value text-success">Healthy</p>
+    </div>
+  </div>
+</div>
+
+<div class="quick-actions mt-8 glass-panel p-6">
+  <h3 class="mb-4">Quick Actions</h3>
+  <div class="actions-grid">
+    <a routerLink="/dashboard/equipment-logs" class="action-btn">
+      <span class="icon">🚜</span>
+      Add Equipment Log
+    </a>
+    <a routerLink="/dashboard/supplies" class="action-btn">
+      <span class="icon">🧱</span>
+      Add Material Supply
+    </a>
+    <a routerLink="/dashboard/receipts" class="action-btn">
+      <span class="icon">💵</span>
+      Record Receipt
+    </a>
+  </div>
+</div>

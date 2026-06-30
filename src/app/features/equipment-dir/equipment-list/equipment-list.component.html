@@ -1,0 +1,51 @@
+<div class="page-header flex justify-between items-center mb-6">
+  <div>
+    <h2>Equipment Directory</h2>
+    <p class="text-secondary">Manage company and supplier equipment fleet.</p>
+  </div>
+  <a routerLink="/dashboard/equipment/add" class="btn-primary" style="text-decoration: none;">
+    + Add Equipment
+  </a>
+</div>
+
+<div class="glass-panel p-6">
+  <div *ngIf="isLoading" class="flex justify-center p-8">
+    <div class="loader"></div>
+  </div>
+
+  <table *ngIf="!isLoading" class="custom-table w-full">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Code/Plate</th>
+        <th>Supplier (Owner)</th>
+        <th>Default Cost/Hr</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let eq of equipment">
+        <td class="font-medium text-accent">{{ eq.equipmentType }}</td>
+        <td>{{ eq.equipmentCode || '-' }}</td>
+        <td>{{ eq.supplier?.supplierName || 'Company Owned' }}</td>
+        <td>{{ eq.defaultRentalCostFromSupplier | number:'1.2-2' }} EGP</td>
+        <td>
+          <span class="badge" [ngClass]="eq.isActive ? 'status-active' : 'status-closed'">
+            {{ eq.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td>
+          <div class="flex gap-2">
+            <button class="btn-icon" title="Edit">✏️</button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="equipment.length === 0">
+        <td colspan="6" class="text-center p-8 text-secondary">
+          No equipment found.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

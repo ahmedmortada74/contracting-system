@@ -1,0 +1,54 @@
+<div class="page-header flex justify-between items-center mb-6">
+  <div>
+    <h2>Suppliers</h2>
+    <p class="text-secondary">Manage your material and equipment suppliers.</p>
+  </div>
+  <a routerLink="/dashboard/suppliers/add" class="btn-primary" style="text-decoration: none;">
+    + Add Supplier
+  </a>
+</div>
+
+<div class="glass-panel p-6">
+  <div *ngIf="isLoading" class="flex justify-center p-8">
+    <div class="loader"></div>
+  </div>
+
+  <table *ngIf="!isLoading" class="custom-table w-full">
+    <thead>
+      <tr>
+        <th>Supplier Name</th>
+        <th>Phone</th>
+        <th>Terms (Days)</th>
+        <th>Current Balance</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let supplier of suppliers">
+        <td class="font-medium">{{ supplier.supplierName }}</td>
+        <td>{{ supplier.phone || '-' }}</td>
+        <td>{{ supplier.paymentTermsDays }}</td>
+        <td class="font-medium" [class.text-danger]="supplier.currentBalance && supplier.currentBalance > 0" [class.text-success]="supplier.currentBalance && supplier.currentBalance <= 0">
+          {{ supplier.currentBalance | number:'1.2-2' }} EGP
+        </td>
+        <td>
+          <span class="badge" [ngClass]="supplier.isActive ? 'status-active' : 'status-closed'">
+            {{ supplier.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td>
+          <div class="flex gap-2">
+            <button class="btn-icon" title="View Statement">📄</button>
+            <button class="btn-icon" title="Edit">✏️</button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="suppliers.length === 0">
+        <td colspan="6" class="text-center p-8 text-secondary">
+          No suppliers found.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

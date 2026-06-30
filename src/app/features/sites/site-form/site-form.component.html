@@ -1,0 +1,67 @@
+<div class="page-header flex justify-between items-center mb-6">
+  <div>
+    <h2>Add New Site (Cost Center)</h2>
+    <p class="text-secondary">Register a new construction project to track its operations.</p>
+  </div>
+  <a routerLink="/dashboard/sites" class="btn-secondary">
+    Back to List
+  </a>
+</div>
+
+<div class="glass-panel p-8">
+  <form [formGroup]="siteForm" (ngSubmit)="onSubmit()" class="form-grid">
+    
+    <div class="form-group">
+      <label class="form-label">Site Name <span class="text-danger">*</span></label>
+      <input type="text" formControlName="siteName" class="form-control" placeholder="e.g. New Cairo Compound">
+      <div class="error-text" *ngIf="siteForm.get('siteName')?.invalid && siteForm.get('siteName')?.touched">
+        Site Name is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Cost Center Code <span class="text-danger">*</span></label>
+      <input type="text" formControlName="costCenterCode" class="form-control" placeholder="e.g. NC-001">
+      <div class="error-text" *ngIf="siteForm.get('costCenterCode')?.invalid && siteForm.get('costCenterCode')?.touched">
+        Code is required and must be unique.
+      </div>
+    </div>
+
+    <div class="form-group full-width">
+      <label class="form-label">Partners Information</label>
+      <textarea formControlName="partnersInfo" class="form-control" rows="2" placeholder="List any partners or stakes involved in this project..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Start Date <span class="text-danger">*</span></label>
+      <input type="date" formControlName="startDate" class="form-control">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Expected End Date</label>
+      <input type="date" formControlName="endDate" class="form-control">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Initial Status <span class="text-danger">*</span></label>
+      <select formControlName="status" class="form-control">
+        <option value="Active">Active</option>
+        <option value="Suspended">Suspended</option>
+        <option value="Closed">Closed</option>
+      </select>
+    </div>
+
+    <div class="form-group full-width">
+      <label class="form-label">Additional Notes</label>
+      <textarea formControlName="notes" class="form-control" rows="3"></textarea>
+    </div>
+
+    <div class="form-actions full-width">
+      <button type="submit" class="btn-primary w-full" [disabled]="siteForm.invalid || isSubmitting">
+        <span *ngIf="!isSubmitting">Save Site</span>
+        <span *ngIf="isSubmitting" class="loader"></span>
+      </button>
+    </div>
+
+  </form>
+</div>

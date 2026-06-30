@@ -1,0 +1,48 @@
+<div class="page-header flex justify-between items-center mb-6">
+  <div>
+    <h2>Add New Bank Account</h2>
+    <p class="text-secondary">Register a new bank account or safe.</p>
+  </div>
+  <a routerLink="/dashboard/banking" class="btn-secondary" style="text-decoration: none;">
+    Back to List
+  </a>
+</div>
+
+<div class="glass-panel p-8">
+  <form [formGroup]="accountForm" (ngSubmit)="onSubmit()" class="form-grid">
+    
+    <div class="form-group full-width">
+      <label class="form-label">Bank / Safe Name <span class="text-danger">*</span></label>
+      <input type="text" formControlName="bankName" class="form-control" placeholder="e.g. CIB / Main Safe">
+      <div class="error-text" *ngIf="accountForm.get('bankName')?.invalid && accountForm.get('bankName')?.touched">
+        Bank Name is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Account Number <span class="text-danger">*</span></label>
+      <input type="text" formControlName="accountNumber" class="form-control" placeholder="e.g. 1000XXXXXX">
+      <div class="error-text" *ngIf="accountForm.get('accountNumber')?.invalid && accountForm.get('accountNumber')?.touched">
+        Account Number is required.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Opening Balance (EGP) <span class="text-danger">*</span></label>
+      <input type="number" formControlName="openingBalance" class="form-control" step="0.01">
+    </div>
+
+    <div class="form-group flex items-center full-width" style="margin-top: 1rem;">
+      <input type="checkbox" id="isActive" formControlName="isActive" style="width: 20px; height: 20px; margin-right: 10px;">
+      <label for="isActive" class="form-label" style="margin-bottom: 0;">Account is Active</label>
+    </div>
+
+    <div class="form-actions full-width" style="margin-top: 1.5rem;">
+      <button type="submit" class="btn-primary w-full" [disabled]="accountForm.invalid || isSubmitting">
+        <span *ngIf="!isSubmitting">Save Bank Account</span>
+        <span *ngIf="isSubmitting" class="loader"></span>
+      </button>
+    </div>
+
+  </form>
+</div>

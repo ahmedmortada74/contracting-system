@@ -1,0 +1,28 @@
+@import '../sites-list/sites-list.component.scss';
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.text-danger { color: var(--danger); }
+
+.error-text {
+  color: var(--danger);
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.form-actions {
+  margin-top: 1rem;
+}
+
+select.form-control {
+  appearance: none;
+  cursor: pointer;
+}

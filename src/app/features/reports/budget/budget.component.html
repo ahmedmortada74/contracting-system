@@ -1,0 +1,35 @@
+<div class="page-header mb-6">
+  <h2>Project Budgets</h2>
+  <p class="text-secondary">Track income vs expenses and calculate net profit for each project.</p>
+</div>
+
+<div *ngIf="isLoading" class="flex justify-center p-8 glass-panel">
+  <div class="loader"></div>
+</div>
+
+<div class="budget-grid" *ngIf="!isLoading">
+  <div class="glass-panel p-6" *ngFor="let b of budgets">
+    <div class="site-header flex justify-between items-center mb-4 border-b pb-4">
+      <h3 class="text-accent">{{ b.siteName }}</h3>
+    </div>
+    
+    <div class="budget-details">
+      <div class="report-row">
+        <span>Total Site Receipts</span>
+        <span class="font-medium text-success">{{ b.totalReceipts | number:'1.2-2' }} EGP</span>
+      </div>
+      <div class="report-row">
+        <span>Total Expenses</span>
+        <span class="font-medium text-danger">{{ b.totalExpenses | number:'1.2-2' }} EGP</span>
+      </div>
+      <div class="report-row total-row mt-4 pt-4 border-t" [ngClass]="{'text-success': b.netProfit >= 0, 'text-danger': b.netProfit < 0}">
+        <span>Net Profit / Loss</span>
+        <span class="font-medium" style="font-size: 1.2rem;">{{ b.netProfit | number:'1.2-2' }} EGP</span>
+      </div>
+    </div>
+  </div>
+  
+  <div *ngIf="budgets.length === 0" class="glass-panel p-8 text-center text-secondary w-full">
+    No budget data available.
+  </div>
+</div>

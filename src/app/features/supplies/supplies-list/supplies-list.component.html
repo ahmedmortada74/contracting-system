@@ -1,0 +1,49 @@
+<div class="page-header flex justify-between items-center mb-6">
+  <div>
+    <h2>Material Supplies</h2>
+    <p class="text-secondary">Track materials supplied to sites.</p>
+  </div>
+  <button class="btn-primary">
+    + Add Supply
+  </button>
+</div>
+
+<div class="glass-panel p-6">
+  <div *ngIf="isLoading" class="flex justify-center p-8">
+    <div class="loader"></div>
+  </div>
+
+  <table *ngIf="!isLoading" class="custom-table w-full">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Site</th>
+        <th>Supplier</th>
+        <th>Material</th>
+        <th>Qty/Unit</th>
+        <th>Profit</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of transactions">
+        <td>{{ t.transactionDate }}</td>
+        <td class="font-medium text-accent">{{ t.site.siteName }}</td>
+        <td>{{ t.supplier.supplierName }}</td>
+        <td>{{ t.materialType }}</td>
+        <td>{{ t.quantity }} {{ t.unit }}</td>
+        <td class="font-medium text-success">{{ t.profit | number:'1.2-2' }} EGP</td>
+        <td>
+          <div class="flex gap-2">
+            <button class="btn-icon" title="Edit">✏️</button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="transactions.length === 0">
+        <td colspan="7" class="text-center p-8 text-secondary">
+          No supplies transactions found.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

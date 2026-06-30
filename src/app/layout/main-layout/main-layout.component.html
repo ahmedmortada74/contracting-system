@@ -1,0 +1,57 @@
+<div class="app-container flex">
+  <!-- Sidebar -->
+  <aside class="sidebar glass-panel">
+    <div class="sidebar-header flex items-center justify-center">
+      <h2 class="text-gradient">CCMS</h2>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <ul>
+        <li><a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a></li>
+        <li class="nav-section">Operations</li>
+        <li><a routerLink="/dashboard/equipment-logs" routerLinkActive="active">Equipment Logs</a></li>
+        <li><a routerLink="/dashboard/supplies" routerLinkActive="active">Supplies</a></li>
+        <li><a routerLink="/dashboard/excavation" routerLinkActive="active">Excavation</a></li>
+        
+        <li class="nav-section">Management</li>
+        <li><a routerLink="/dashboard/sites" routerLinkActive="active">Sites (Cost Centers)</a></li>
+        <li><a routerLink="/dashboard/suppliers" routerLinkActive="active">Suppliers</a></li>
+        <li><a routerLink="/dashboard/equipment" routerLinkActive="active">Equipment Directory</a></li>
+        
+        <li class="nav-section">Banking & Payments</li>
+        <li><a routerLink="/dashboard/banking" routerLinkActive="active">Bank Accounts</a></li>
+        <li><a routerLink="/dashboard/receipts" routerLinkActive="active">Site Receipts</a></li>
+        <li><a routerLink="/dashboard/payments" routerLinkActive="active">Supplier Payments</a></li>
+
+        <li class="nav-section">Reports</li>
+        <li><a routerLink="/dashboard/reports/income" routerLinkActive="active">Income Statement</a></li>
+        <li><a routerLink="/dashboard/reports/budget" routerLinkActive="active">Budget</a></li>
+      </ul>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <button class="btn-secondary w-full" (click)="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <header class="topbar flex justify-between items-center glass-panel">
+      <div class="page-title">
+        <!-- Route specific title can go here -->
+      </div>
+      <div class="user-profile flex items-center gap-4">
+        <span class="user-role">Admin</span>
+        <div class="avatar">A</div>
+      </div>
+    </header>
+    
+    <div class="content-wrapper">
+      <router-outlet></router-outlet>
+      <!-- Dashboard placeholder if on exact /dashboard -->
+      <div class="dashboard-placeholder flex items-center justify-center glass-panel" *ngIf="false">
+         <h3>Welcome to Contracting Company Management System</h3>
+      </div>
+    </div>
+  </main>
+</div>

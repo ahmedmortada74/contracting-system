@@ -1,0 +1,49 @@
+<div class="page-header flex justify-between items-center mb-6">
+  <div>
+    <h2>Equipment Daily Logs</h2>
+    <p class="text-secondary">Track equipment operation hours and costs.</p>
+  </div>
+  <button class="btn-primary">
+    + Add Daily Log
+  </button>
+</div>
+
+<div class="glass-panel p-6">
+  <div *ngIf="isLoading" class="flex justify-center p-8">
+    <div class="loader"></div>
+  </div>
+
+  <table *ngIf="!isLoading" class="custom-table w-full">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Site</th>
+        <th>Equipment</th>
+        <th>Supplier</th>
+        <th>Qty/Unit</th>
+        <th>Profit</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let log of logs">
+        <td>{{ log.logDate }}</td>
+        <td class="font-medium text-accent">{{ log.site.siteName }}</td>
+        <td>{{ log.equipment.equipmentType }} {{ log.equipment.equipmentCode }}</td>
+        <td>{{ log.supplier.supplierName }}</td>
+        <td>{{ log.quantity }} {{ log.unitType }}</td>
+        <td class="font-medium text-success">{{ log.profit | number:'1.2-2' }} EGP</td>
+        <td>
+          <div class="flex gap-2">
+            <button class="btn-icon" title="Edit">✏️</button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="logs.length === 0">
+        <td colspan="7" class="text-center p-8 text-secondary">
+          No equipment logs found.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

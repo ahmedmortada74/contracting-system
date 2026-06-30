@@ -1,0 +1,49 @@
+<div class="page-header flex justify-between items-center mb-6">
+  <div>
+    <h2>Site Receipts (Advances/Invoices)</h2>
+    <p class="text-secondary">Track payments received from project owners.</p>
+  </div>
+  <button class="btn-primary">
+    + Record Receipt
+  </button>
+</div>
+
+<div class="glass-panel p-6">
+  <div *ngIf="isLoading" class="flex justify-center p-8">
+    <div class="loader"></div>
+  </div>
+
+  <table *ngIf="!isLoading" class="custom-table w-full">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Site</th>
+        <th>Invoice Ref</th>
+        <th>Invoice Total</th>
+        <th>Amount Received</th>
+        <th>Bank Account</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of receipts">
+        <td>{{ r.receiptDate }}</td>
+        <td class="font-medium text-accent">{{ r.site?.siteName }}</td>
+        <td>{{ r.invoiceRef || '-' }}</td>
+        <td>{{ r.invoiceTotalAmount | number:'1.2-2' }}</td>
+        <td class="font-medium text-success">{{ r.amountReceived | number:'1.2-2' }} EGP</td>
+        <td>{{ r.bankAccount?.bankName || 'Cash' }}</td>
+        <td>
+          <div class="flex gap-2">
+            <button class="btn-icon" title="Edit">✏️</button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="receipts.length === 0">
+        <td colspan="7" class="text-center p-8 text-secondary">
+          No receipts found.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

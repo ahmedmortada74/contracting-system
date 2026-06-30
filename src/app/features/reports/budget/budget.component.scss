@@ -1,0 +1,13 @@
+@import '../income-statement/income-statement.component.scss';
+
+.budget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5rem;
+}
+
+.border-b { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.border-t { border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.pb-4 { padding-bottom: 1rem; }
+.pt-4 { padding-top: 1rem; }
+.text-accent { color: var(--accent-secondary); font-size: 1.2rem; }

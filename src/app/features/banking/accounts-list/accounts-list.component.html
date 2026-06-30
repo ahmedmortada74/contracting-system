@@ -1,0 +1,55 @@
+<div class="page-header flex justify-between items-center mb-6">
+  <div>
+    <h2>Bank Accounts & Safes</h2>
+    <p class="text-secondary">Manage company bank accounts and their balances.</p>
+  </div>
+  <div class="flex gap-4">
+    <button class="btn-secondary">Add Transaction</button>
+    <a routerLink="/dashboard/banking/add" class="btn-primary" style="text-decoration: none;">+ Add Account</a>
+  </div>
+</div>
+
+<div class="glass-panel p-6">
+  <div *ngIf="isLoading" class="flex justify-center p-8">
+    <div class="loader"></div>
+  </div>
+
+  <table *ngIf="!isLoading" class="custom-table w-full">
+    <thead>
+      <tr>
+        <th>Account Name / Bank</th>
+        <th>Account Number</th>
+        <th>Opening Balance</th>
+        <th>Current Balance</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let acc of accounts">
+        <td class="font-medium text-accent">{{ acc.bankName }}</td>
+        <td>{{ acc.accountNumber || '-' }}</td>
+        <td>{{ acc.openingBalance | number:'1.2-2' }} EGP</td>
+        <td class="font-medium" [class.text-success]="acc.currentBalance && acc.currentBalance >= 0" [class.text-danger]="acc.currentBalance && acc.currentBalance < 0">
+          {{ acc.currentBalance | number:'1.2-2' }} EGP
+        </td>
+        <td>
+          <span class="badge" [ngClass]="acc.isActive ? 'status-active' : 'status-closed'">
+            {{ acc.isActive ? 'Active' : 'Inactive' }}
+          </span>
+        </td>
+        <td>
+          <div class="flex gap-2">
+            <button class="btn-icon" title="View Statement">📄</button>
+            <button class="btn-icon" title="Edit">✏️</button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="accounts.length === 0">
+        <td colspan="6" class="text-center p-8 text-secondary">
+          No bank accounts found.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

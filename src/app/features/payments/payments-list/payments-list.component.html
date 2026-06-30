@@ -1,0 +1,47 @@
+<div class="page-header flex justify-between items-center mb-6">
+  <div>
+    <h2>Supplier Payments</h2>
+    <p class="text-secondary">Track payments made to suppliers and contractors.</p>
+  </div>
+  <button class="btn-primary">
+    + Record Payment
+  </button>
+</div>
+
+<div class="glass-panel p-6">
+  <div *ngIf="isLoading" class="flex justify-center p-8">
+    <div class="loader"></div>
+  </div>
+
+  <table *ngIf="!isLoading" class="custom-table w-full">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Supplier</th>
+        <th>Amount</th>
+        <th>Payment Method</th>
+        <th>Bank Account</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of payments">
+        <td>{{ p.paymentDate }}</td>
+        <td class="font-medium text-accent">{{ p.supplier?.supplierName }}</td>
+        <td class="font-medium text-danger">{{ p.amount | number:'1.2-2' }} EGP</td>
+        <td>{{ p.paymentMethod }}</td>
+        <td>{{ p.bankAccount?.bankName || 'Cash' }}</td>
+        <td>
+          <div class="flex gap-2">
+            <button class="btn-icon" title="View">👁️</button>
+          </div>
+        </td>
+      </tr>
+      <tr *ngIf="payments.length === 0">
+        <td colspan="6" class="text-center p-8 text-secondary">
+          No supplier payments found.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,60 @@
+<div class="page-header mb-6">
+  <h2>Income Statement</h2>
+  <p class="text-secondary">Comprehensive financial performance report across all operations.</p>
+</div>
+
+<div *ngIf="isLoading" class="flex justify-center p-8 glass-panel">
+  <div class="loader"></div>
+</div>
+
+<div *ngIf="!isLoading && report" class="report-container flex-col gap-4">
+  <!-- Revenue Section -->
+  <div class="glass-panel p-6">
+    <h3 class="section-title text-success mb-4">Revenues</h3>
+    <div class="report-row">
+      <span>Material Supplies Revenue</span>
+      <span class="font-medium">{{ report.suppliesRevenue | number:'1.2-2' }} EGP</span>
+    </div>
+    <div class="report-row">
+      <span>Equipment Operation Revenue</span>
+      <span class="font-medium">{{ report.equipmentRevenue | number:'1.2-2' }} EGP</span>
+    </div>
+    <div class="report-row">
+      <span>Excavation Works Revenue</span>
+      <span class="font-medium">{{ report.excavationRevenue | number:'1.2-2' }} EGP</span>
+    </div>
+    <div class="report-row total-row">
+      <span>Total Operating Revenue</span>
+      <span class="font-medium text-success">{{ report.totalRevenue | number:'1.2-2' }} EGP</span>
+    </div>
+  </div>
+
+  <!-- Costs Section -->
+  <div class="glass-panel p-6 mt-4">
+    <h3 class="section-title text-danger mb-4">Costs & Expenses</h3>
+    <div class="report-row">
+      <span>Material Purchase Costs</span>
+      <span class="font-medium">{{ report.suppliesCost | number:'1.2-2' }} EGP</span>
+    </div>
+    <div class="report-row">
+      <span>Equipment Rental Costs</span>
+      <span class="font-medium">{{ report.equipmentCost | number:'1.2-2' }} EGP</span>
+    </div>
+    <div class="report-row">
+      <span>Excavation Costs</span>
+      <span class="font-medium">{{ report.excavationCost | number:'1.2-2' }} EGP</span>
+    </div>
+    <div class="report-row total-row">
+      <span>Total Operating Costs</span>
+      <span class="font-medium text-danger">{{ report.totalCost | number:'1.2-2' }} EGP</span>
+    </div>
+  </div>
+
+  <!-- Net Profit Section -->
+  <div class="glass-panel p-6 mt-4 profit-panel" [ngClass]="{'positive': report.netProfit >= 0, 'negative': report.netProfit < 0}">
+    <div class="flex justify-between items-center">
+      <h3>Net Profit / (Loss)</h3>
+      <h2>{{ report.netProfit | number:'1.2-2' }} EGP</h2>
+    </div>
+  </div>
+</div>
